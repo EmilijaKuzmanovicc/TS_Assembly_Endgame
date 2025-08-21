@@ -1,8 +1,11 @@
+import Headline from "./components/Headline"
+import GameBody from "./GameBody"
 function App() {
 
   return (
     <>
-    <div>TS react project</div>
+    <Headline/>
+    <GameBody/>
     
     </>
   )
