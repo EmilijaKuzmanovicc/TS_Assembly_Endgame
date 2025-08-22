@@ -1,6 +1,6 @@
 import { languages } from "./data/languages";
 import Language from "./components/Language";
-import React from "react";
+import React, { type FC } from "react";
 import { gameReducer,INITIAL_STATE } from "./utils/Hooks/GameReducer";
 import FoundLetter from "./components/FoundLetter";
 import Letter from "./components/Letter";
@@ -10,7 +10,7 @@ import FinishGameText from "./components/FinishGameText";
 import { getFarewellText } from "./data/utils";
 import ReactConfetti from "react-confetti";
 
-export default function GameBody() {
+const GameBody:FC=()=> {
   const languageNumber=languages.length-1;
    const [reduceState, dispatch] = React.useReducer(gameReducer, INITIAL_STATE);
 
@@ -72,3 +72,4 @@ function SwitchButton(id:string):void {
     </div>
   );
 }
+export default GameBody

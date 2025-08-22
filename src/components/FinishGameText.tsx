@@ -1,4 +1,4 @@
-import type{ JSX } from "react";
+import type{ FunctionComponent } from "react";
 
 type PropObject={
     color:string,
@@ -7,7 +7,7 @@ type PropObject={
     text:string
 }
 
-export default function FinishGameText(props:PropObject) :JSX.Element{
+const FinishGameText: FunctionComponent<PropObject>=(props) => {
   return (
     <div className="finish-game-div">
       <div className="message" style={{ backgroundColor: `${props.color}`, border: `${props.border}` }}>
@@ -17,3 +17,5 @@ export default function FinishGameText(props:PropObject) :JSX.Element{
     </div>
   );
 }
+
+export default FinishGameText

@@ -1,7 +1,7 @@
 import type { LanguageObject } from "../utils/Hooks/GameReducer";
-import type{ JSX } from "react";
+import type{ FC} from "react";
 
-export default function Language(props:LanguageObject):JSX.Element {
+const Language:FC<LanguageObject>=(props)=> {
   const canvas:HTMLCanvasElement = document.createElement("canvas");
   const ctx = canvas.getContext("2d");
   let textWidth:number=0;
@@ -23,3 +23,4 @@ export default function Language(props:LanguageObject):JSX.Element {
     </div>
   );
 }
+export default Language

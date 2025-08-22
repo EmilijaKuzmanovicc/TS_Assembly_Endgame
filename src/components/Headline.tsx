@@ -1,4 +1,6 @@
-export default function Headline() {
+import type { FC } from "react";
+
+const Headline:FC=()=> {
   return (
     <div className="headline">
       <h2 className="title-headline">Assembly: Endgame</h2>
@@ -6,3 +8,4 @@ export default function Headline() {
     </div>
   );
 }
+export default Headline

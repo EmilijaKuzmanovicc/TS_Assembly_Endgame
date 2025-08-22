@@ -34,7 +34,13 @@ type init_state = {
   letters: LetterObject[];
 };
 
-type ActionObject = { type: "FOUNDED_WORD" } | { type: "RESET_GAME" } | { type: "LETTER_HIT"; id: string; clickedLetter: LetterObject } | { type: "LETTER_MISS"; id: string; clickedLetter: LetterObject };
+// type ActionObject = { type: "FOUNDED_WORD" } | { type: "RESET_GAME" } | { type: "LETTER_HIT"; id: string; clickedLetter: LetterObject } | { type: "LETTER_MISS"; id: string; clickedLetter: LetterObject };
+
+interface ActionObject {
+  type: "FOUNDED_WORD" | "RESET_GAME" | "LETTER_HIT" | "LETTER_MISS";
+  id?: string;
+  clickedLetter?: LetterObject;
+}
 
 export const INITIAL_STATE: init_state = {
   foundedState: -1,
@@ -63,16 +69,16 @@ export const gameReducer = (state: init_state, action: ActionObject) => {
         foundedWord: true,
       };
     case "LETTER_HIT": {
-      const newLetters: LetterObject[] = getNewLetters(state, action.id);
+      const newLetters: LetterObject[] = getNewLetters(state, action.id || "");
       console.log(state.foundedWord);
       const newCurrentWord: CurrentWordObject[] = state.currentWord.map((current) => {
-        if (action.clickedLetter.letter === current.letter) return { ...current, showLetter: true };
+        if (action.clickedLetter?.letter === current.letter) return { ...current, showLetter: true };
         return current;
       });
       return { ...state, letters: newLetters, currentWord: newCurrentWord };
     }
     case "LETTER_MISS": {
-      const newLettersList: LetterObject[] = getNewLetters(state, action.id);
+      const newLettersList: LetterObject[] = getNewLetters(state, action.id || "");
       const newLanguagesList: LanguageObject[] = state.languages.map((language) => {
         if (language.id === state.foundedState + 1) return { ...language, found: true };
         return language;
