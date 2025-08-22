@@ -1,7 +1,7 @@
 import { languages } from "./data/languages";
 import Language from "./components/Language";
-import React, { type FC } from "react";
-import { gameReducer,INITIAL_STATE } from "./utils/Hooks/GameReducer";
+import React, { type FC, type ReactElement } from "react";
+import { gameReducer,INITIAL_STATE, type CurrentWordObject, type LetterObject } from "./utils/Hooks/GameReducer";
 import FoundLetter from "./components/FoundLetter";
 import Letter from "./components/Letter";
 import Compare from "./utils/Compare";
@@ -11,18 +11,17 @@ import { getFarewellText } from "./data/utils";
 import ReactConfetti from "react-confetti";
 
 const GameBody:FC=()=> {
-  const languageNumber=languages.length-1;
-   const [reduceState, dispatch] = React.useReducer(gameReducer, INITIAL_STATE);
+  const languageNumber:number=languages.length-1;
+  const [reduceState, dispatch] = React.useReducer(gameReducer, INITIAL_STATE);
 
-  const redlistLanguages = reduceState.languages.map((lang) => <Language key={lang.id} {...lang} />);
-  const redselectedWord = reduceState.currentWord.map((current) => <FoundLetter key={current.id} {...current} />);
-  const redlistLetters = reduceState.letters.map((letter) => <Letter key={letter.id} {...letter} func={() => SwitchButton(letter.id)} />);
+  const redlistLanguages:ReactElement[] = reduceState.languages.map((lang) => <Language key={lang.id} {...lang} />);
+  const redselectedWord:ReactElement[] = reduceState.currentWord.map((current) => <FoundLetter key={current.id} {...current} />);
+  const redlistLetters:ReactElement[] = reduceState.letters.map((letter) => <Letter key={letter.id} {...letter} func={() => SwitchButton(letter.id)} />);
 
 
 function SwitchButton(id:string):void {
-  console.log("st>>>>>>>>>>>>",reduceState.foundedState,reduceState.foundedWord)
     if (reduceState.foundedState < languageNumber && !reduceState.foundedWord) {
-      const clickedLetter = reduceState.letters.find((letter) => letter.id === id);
+      const clickedLetter:LetterObject|undefined = reduceState.letters.find((letter:LetterObject) => letter.id === id);
       if(!clickedLetter)return
       const comparedLetter:number = Compare(clickedLetter.letter, reduceState.currentWord);
       if (comparedLetter === 2)
@@ -41,7 +40,7 @@ function SwitchButton(id:string):void {
   }
 
   useEffect(() => {
-    if (reduceState.currentWord.every((current) => current.showLetter)) {
+    if (reduceState.currentWord.every((current:CurrentWordObject) => current.showLetter)) {
       dispatch({ type: "FOUNDED_WORD" });
     }
   }, [reduceState.currentWord]);

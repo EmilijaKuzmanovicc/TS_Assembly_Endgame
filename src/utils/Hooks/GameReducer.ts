@@ -84,7 +84,7 @@ export const gameReducer = (state: init_state, action: ActionObject) => {
         return language;
       });
 
-      const newCurrentWord = state.currentWord.map((current: CurrentWordObject): CurrentWordObject => {
+      const newCurrentWord: CurrentWordObject[] = state.currentWord.map((current: CurrentWordObject): CurrentWordObject => {
         if (state.foundedState + 1 === languages.length - 1) {
           if (!current.showLetter) return { ...current, showLetter: true, color: "#ff0000" };
         }

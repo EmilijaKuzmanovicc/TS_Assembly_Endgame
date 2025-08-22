@@ -3,7 +3,7 @@ import type{ FC} from "react";
 
 const Language:FC<LanguageObject>=(props)=> {
   const canvas:HTMLCanvasElement = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
+  const ctx :CanvasRenderingContext2D|null= canvas.getContext("2d");
   let textWidth:number=0;
   if (ctx) {
     ctx.font = "15px 'Hanken Grotesk', sans-serif";
